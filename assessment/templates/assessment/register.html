@@ -1,0 +1,23 @@
+{% extends 'assessment/base.html' %}{% block content %}<section class="card">
+  <h2>Student Registration</h2>
+  <form method="post">{% csrf_token %}<div class="grid">
+      <div><label>Student Name</label><input name="name" required></div>
+      <div><label>Father's Name</label><input name="father_name" required></div>
+      <div><label>School Name</label><input name="school_name" required></div>
+      <div><label>City</label><input name="city" required></div>
+      <div><label>District</label><input name="district" required></div>
+      <div><label>State</label><input name="state" required></div>
+      <div><label>Date of Birth</label><input name="dob" type="date" required></div>
+      <div><label>Stream</label><select name="stream">
+          <option value="SCIENCE">Science</option>
+          <option value="COMMERCE">Commerce</option>
+          <option value="HUMANITIES">Humanities/Arts</option>
+          <option value="OTHER">Other</option>
+        </select></div>
+      <div><label>Mobile Number</label><input name="mobile" inputmode="numeric" maxlength="10" required></div>
+      <div><label>Alternate Mobile (Optional)</label><input name="alternate_mobile" inputmode="numeric" maxlength="10">
+      </div>
+      <div><label>Email ID</label><input name="email" type="email" required></div>
+    </div><button>Register & Verify Mobile</button></form>
+  <p><a href="{% url 'login' %}">Already registered? Login</a></p>
+</section>{% endblock %}

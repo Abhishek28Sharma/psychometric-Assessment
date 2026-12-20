@@ -1,0 +1,14 @@
+{% extends 'assessment/base.html' %}{% block content %}
+<section class="card">
+  <h2>Verify OTP</h2>
+  <p>Enter the OTP sent to {{mobile}}.</p>
+  <form method="post">
+    {% csrf_token %}<label>OTP</label><input name="otp" inputmode="numeric" maxlength="6" required /><button>
+      Verify
+    </button>
+  </form>
+  {% if otp_code %}
+  <p class="muted">Development OTP: <strong>{{ otp_code }}</strong></p>
+  {% endif %}
+</section>
+{% endblock %}

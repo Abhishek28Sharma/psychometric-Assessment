@@ -1,0 +1,4 @@
+from django.contrib import admin
+from django.urls import path
+from assessment import views
+urlpatterns = [path('admin/', admin.site.urls), path('', views.register, name='register'), path('otp/', views.verify_otp, name='verify_otp'), path('login/', views.login_view, name='login'), path('login/otp/', views.login_otp, name='login_otp'), path('dashboard/', views.dashboard, name='dashboard'), path('assessment/', views.assessment, name='assessment'), path('assessment/submit/', views.submit_assessment, name='submit_assessment'), path('report/', views.report, name='report'), path('fields/<int:field_id>/courses/', views.field_courses, name='field_courses'), path('courses/<int:course_id>/colleges/', views.course_colleges, name='course_colleges'), path('admin/recommendation-upload/', views.recommendation_upload, name='recommendation_upload'), path('logout/', views.logout_view, name='logout')]

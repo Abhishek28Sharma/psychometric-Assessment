@@ -1,0 +1,38 @@
+{% extends 'assessment/base.html' %}{% block content %}<section class="card">
+  <h2>{{course.name}}</h2>
+  <p><strong>Broad field:</strong> {{course.broad_field|default:'Not assigned'}}</p>{% if course.eligibility_notes %}<p>
+    <strong>Eligibility note:</strong> {{course.eligibility_notes}}
+  </p>{% endif %}<h3>Institution recommendations</h3>
+  <p>Ranks shown are maintained by BFGI administrators. Sample entries are fictional test data and must not be
+    interpreted as actual institution rankings.</p>{% for r in recs %}<div class="collegeCard">
+    <div class="rank">Rank {{r.rank}}</div>
+    <h3>{{r.college_name}}</h3>{% if r.city or r.state %}<p>{{r.city}}{% if r.city and r.state %}, {% endif
+      %}{{r.state}}</p>{% endif %}{% if r.sample_data %}<span class="sample">SAMPLE DATA — fictional</span>{% endif %}{%
+    if r.note %}<p>{{r.note}}</p>{% endif %}
+  </div>{% empty %}<p>No recommendations uploaded for this course yet.</p>{% endfor %}<a
+    href="{% if course.broad_field_id %}{% url 'field_courses' course.broad_field_id %}{% else %}{% url 'report' %}{% endif %}">←
+    Back to courses</a>
+</section>
+<style>
+  .collegeCard {
+    padding: 16px;
+    border: 1px solid #dce3ec;
+    border-radius: 12px;
+    margin: 12px 0
+  }
+
+  .rank {
+    font-weight: bold;
+    color: #2463a6
+  }
+
+  .sample {
+    display: inline-block;
+    background: #fff4d6;
+    color: #775400;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold
+  }
+</style>{% endblock %}
